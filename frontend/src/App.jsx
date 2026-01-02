@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-const API_URL = "https://todo-initial.onrender.com";
+const API_URL = "https://todo-initial.onrender.com/api/todos";
 
 function App() {
   // State for input field
@@ -19,14 +19,16 @@ function App() {
   }, []);
 
   // Get all todos from backend
-  const loadTodos = async () => {
-    try {
-      const response = await axios.get(API_URL);
-      setTodos(response.data);
-    } catch (error) {
-      console.error("Failed to fetch todos", error);
-    }
-  };
+const loadTodos = async () => {
+  try {
+    const response = await axios.get(API_URL);
+    setTodos(Array.isArray(response.data) ? response.data : []);
+  } catch (error) {
+    console.error("Failed to fetch todos", error);
+    setTodos([]);
+  }
+};
+
 
   // Add a new todo
   const addTodo = async () => {
@@ -69,11 +71,14 @@ function App() {
   };
 
   // Filter todos based on selected tab
-  const visibleTodos = todos.filter((todo) => {
-    if (filter === "pending") return !todo.completed;
-    if (filter === "completed") return todo.completed;
-    return true;
-  });
+const visibleTodos = Array.isArray(todos)
+  ? todos.filter((todo) => {
+      if (filter === "pending") return !todo.completed;
+      if (filter === "completed") return todo.completed;
+      return true;
+    })
+  : [];
+
 
   return (
     <div className="container">
