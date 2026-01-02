@@ -1,0 +1,101 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color:#061121;
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+
+.container {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 500px;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+
+h2 {
+  text-align: center;
+  color:rgb(23, 23, 23) ;
+  margin-bottom: 20px;
+}
+
+
+.input-group {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+input:focus {
+  outline: black;
+  border-color: #000000;
+}
+
+/* Base button reset */
+button {
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: black;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+button:hover{
+   background-color: #0069d9;
+}
+
+/* Add button */
+.btn-add {
+  background-color: #007bff;
+}
+.btn-add:hover {
+  background-color: #0069d9;
+  transform: scale(1.03);
+}
+
+/* Complete button */
+.btn-complete {
+  background-color: #28a745;
+}
+.btn-complete:hover {
+  background-color: #218838;
+  transform: scale(1.03);
+}
+
+/* Delete button */
+.btn-delete {
+  background-color: #dc3545;
+}
+.btn-delete:hover {
+  background-color: #c82333;
+  transform: scale(1.03);
+}
+
+/* Buttons inside list (smaller) */
+li button {
+  padding: 6px 10px;
+  font-size: 12px;
+}
